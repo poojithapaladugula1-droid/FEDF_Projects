@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #c9d6ff, #e2e2e2);
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 400px;
+      background-color: white;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 60px;
+    }
+
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .gender-group {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin: 10px 0 20px;
+    }
+
+    .gender-group label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+    }
+
+    .checkbox-group {
+      margin: 20px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Registration Form</h2>
+
+    <form>
+      <label>First Name</label>
+      <input type="text" name="firstName" required />
+
+      <label>Last Name</label>
+      <input type="text" name="lastName" required />
+
+      <label>Email</label>
+      <input type="email" name="email" required />
+
+      <label>Phone Number</label>
+      <input type="tel" name="phone" required />
+
+      <label>Date of Birth</label>
+      <input type="date" name="dob" required />
+
+      <label>Gender</label>
+      <div class="gender-group">
+        <label><input type="radio" name="gender" value="Female" required /> Female</label>
+        <label><input type="radio" name="gender" value="Male" required /> Male</label>
+      </div>
+
+      <label>Home Address</label>
+      <textarea name="address" required></textarea>
+
+      <label>City</label>
+      <input type="text" name="city" required />
+
+      <label>State</label>
+      <input type="text" name="state" required />
+
+      <label>Zip Code</label>
+      <input type="text" name="zip" required />
+
+      <label>Preferred Course</label>
+      <input type="text" name="preferredCourse" />
+
+      <label>Course</label>
+      <select name="course" required>
+        <option value="">Choose a course</option>
+        <option>B.Tech CSE</option>
+        <option>B.Tech ECE</option>
+        <option>B.Tech IT</option>
+      </select>
+
+      <label>Hostel Accommodation</label>
+      <select name="hostel">
+        <option value="">Choose option</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <label>Bus Service</label>
+      <select name="bus">
+        <option value="">Choose option</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <label>Scholarship</label>
+      <select name="scholarship">
+        <option value="">Choose option</option>
+        <option>Applied</option>
+        <option>Not Applied</option>
+      </select>
+
+      <label>B.Tech 2nd Year CSE Subject</label>
+      <select name="subject">
+        <option value="">Choose B.Tech 2nd Year CSE Subject</option>
+        <option>AIML</option>
+        <option>OOP</option>
+        <option>OS</option>
+        <option>DBMS</option>
+        <option>P&S</option>
+      </select>
+
+      <label>Emergency Contact Name</label>
+      <input type="text" name="emergencyContact" required />
+
+      <label>Upload Profile Picture</label>
+      <input type="file" name="profilePic" />
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" required />
+          I hereby declare that the information provided is true and correct.
+        </label>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+</body>
+</html>

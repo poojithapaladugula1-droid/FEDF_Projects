@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timetable</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f0f4f8;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    td.day {
+      font-weight: bold;
+      background-color: #e3f2fd;
+    }
+
+    /* Subject colors */
+    .aiml       { background-color: #ffcccb; } /* Light Red */
+    .os         { background-color: #ffffcc; } /* Light Yellow */
+    .oop        { background-color: #d1e7dd; } /* Light Green */
+    .dbms       { background-color: #cfe2ff; } /* Light Blue */
+    .fedf       { background-color: #f9d5ec; } /* Light Pink */
+    .dav        { background-color: #e0c9f7; } /* Lavender */
+    .ps         { background-color: #ffe0b3; } /* Light Orange */
+    .innovation { background-color: #c2f0f7; } /* Light Cyan */
+    .break      { background-color: #eeeeee; font-weight: bold; }
+    .lunchbreak      { background-color: #eeeeee; font-weight: bold; }
+
+    .highlight {
+      background-color: #b8f7c6 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Section A4 TimeTable</h2>
+
+  <table id="horizontalTimetable">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>8:15am - 9:05am</th>
+        <th>9:05am - 9:55am</th>
+        <th>9:55am - 10:10am</th>
+        <th>10:10am - 11:00am</th>
+        <th>11:00am - 11:50am</th>
+        <th>11:50am - 12:45am</th>
+        <th>12:45am - 1:30am</th>
+        <th>1:30am - 2:20am</th>
+        <th>2:20am - 3:10am</th>
+        <th>3:10am - 4:00am</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="day">Monday</td>
+        <td class="aiml">AIML</td>
+        <td class="aiml">AIML</td>
+        <td class="break">Break</td>
+        <td class="oop">OOP</td>
+        <td class="os">OS</td>
+        <td class="break">LunchBreak</td>
+        <td class="dbms">DBMS</td>
+        <td class="dbms">DBMS</td>
+        <td class="fedf">FEDF</td>
+        <td class="fedf">FEDF</td>
+      </tr>
+      <tr>
+        <td class="day">Tuesday</td>
+        <td class="os">OS</td>
+        <td class="os">OS</td>
+        <td class="break">Break</td>
+        <td class="os">OS</td>
+        <td class="dav">DAV</td>
+        <td class="break">LunchBreak</td>
+        <td class="oop">OOP</td>
+        <td class="oop">OOP</td>
+        <td class="dav">DAV</td>
+        <td class="dav">DAV</td>
+      </tr>
+      <tr>
+        <td class="day">Wednesday</td>
+        <td class="dbms">DBMS</td>
+        <td class="dbms">DBMS</td>
+        <td class="break">Break</td>
+        <td class="oop">OOP</td>
+        <td class="oop">OOP</td>
+        <td class="break">LunchBreak</td>
+        <td class="aiml">AIML</td>
+        <td class="aiml">AIML</td>
+        <td class="ps">P&S</td>
+        <td class="dbms">DBMS</td>
+      </tr>
+      <tr>
+        <td class="day">Thursday</td>
+        <td class="dav">DAV</td>
+        <td class="os">OS</td>
+        <td class="break">Break</td>
+        <td class="oop">OOP</td>
+        <td class="oop">OOP</td>
+        <td class="break">LunchBreak</td>
+        <td class="fedf">FEDF</td>
+        <td class="fedf">FEDF</td>
+        <td class="innovation">Innovation</td>
+        <td class="innovation">Innovation</td>
+      </tr>
+      <tr>
+        <td class="day">Friday</td>
+        <td class="ps">P&S</td>
+        <td class="ps">P&S</td>
+        <td class="break">Break</td>
+        <td class="dbms">DBMS</td>
+        <td class="dbms">DBMS</td>
+        <td class="break">LunchBreak</td>
+        <td class="fedf">FEDF</td>
+        <td class="fedf">FEDF</td>
+        <td class="aiml">AIML</td>
+        <td class="aiml">AIML</td>
+      </tr>
+      <tr>
+        <td class="day">Saturday</td>
+        <td class="os">OS</td>
+        <td class="os">OS</td>
+        <td class="break">Break</td>
+        <td class="fedf">FEDF</td>
+        <td class="fedf">FEDF</td>
+        <td class="break">LunchBreak</td>
+        <td class="aiml">AIML</td>
+        <td class="dav">DAV</td>
+        <td class="oop">OOP</td>
+        <td class="oop">OOP</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    // Highlight current day row
+    const today = new Date().getDay(); // Sunday = 0, Monday = 1, ...
+    const rows = document.querySelectorAll("#horizontalTimetable tbody tr");
+
+    if (today >= 1 && today <= 6) { // Monday to Saturday
+      rows[today - 1].classList.add("highlight");
+    }
+  </script>
+
+</body>
+</html>
+

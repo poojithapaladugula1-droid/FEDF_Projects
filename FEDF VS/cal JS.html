@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator with History</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f, #a18cd1, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      flex-direction: column;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .calculator {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 340px;
+    }
+    input {
+      width: 140px;
+      padding: 8px;
+      margin: 5px;
+      font-size: 18px;
+      text-align: center;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .btn {
+      width: 70px;
+      height: 50px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .operator {
+      background-color: #ff9800;
+      color: white;
+    }
+    .number {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .clear {
+      background-color: #f44336;
+      color: white;
+    }
+    .backspace {
+      background-color: #2196F3;
+      color: white;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 20px;
+    }
+    .history {
+      margin-top: 20px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      max-height: 100px;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Calculator</h1>
+    <input id="n1" type="number" placeholder="First number" onfocus="activeField='n1'">
+    <input id="n2" type="number" placeholder="Second number" onfocus="activeField='n2'">
+    
+    <div class="keypad">
+      <button class="btn number" onclick="appendNumber(7)">7</button>
+      <button class="btn number" onclick="appendNumber(8)">8</button>
+      <button class="btn number" onclick="appendNumber(9)">9</button>
+      <button class="btn operator" onclick="setOperator('+')">+</button>
+
+      <button class="btn number" onclick="appendNumber(4)">4</button>
+      <button class="btn number" onclick="appendNumber(5)">5</button>
+      <button class="btn number" onclick="appendNumber(6)">6</button>
+      <button class="btn operator" onclick="setOperator('-')">-</button>
+
+      <button class="btn number" onclick="appendNumber(1)">1</button>
+      <button class="btn number" onclick="appendNumber(2)">2</button>
+      <button class="btn number" onclick="appendNumber(3)">3</button>
+      <button class="btn operator" onclick="setOperator('*')">×</button>
+
+      <button class="btn clear" onclick="clearInputs()">C</button>
+      <button class="btn number" onclick="appendNumber(0)">0</button>
+      <button class="btn backspace" onclick="removeLast()">⌫</button>
+      <button class="btn operator" onclick="setOperator('/')">÷</button>
+    </div>
+
+    <p id="result">Result: </p>
+    <div class="history">
+      <strong>History:</strong>
+      <ul id="historyList"></ul>
+    </div>
+  </div>
+<script>
+    let activeField = 'n1';
+    let currentOperator = '';
+
+    function setOperator(op) {
+      currentOperator = op;
+      activeField = 'n2'; // Switch to second number automatically
+    }
+
+    function appendNumber(num) {
+      let input = document.getElementById(activeField);
+      input.value += num;
+    }
+
+    function calc() {
+      let a = parseFloat(document.getElementById('n1').value);
+      let b = parseFloat(document.getElementById('n2').value);
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById('result').innerText = "Enter valid numbers";
+        return;
+      }
+      if (currentOperator === '/' && b === 0) {
+        document.getElementById('result').innerText = "Error: Can't divide by zero";
+        return;
+      }
+      let res = (currentOperator === '+') ? a + b
+              : (currentOperator === '-') ? a - b
+              : (currentOperator === '*') ? a * b
+              : (currentOperator === '/') ? a / b
+              : "Invalid operation";
+      document.getElementById('result').innerText = "Result: " + res;
+      addHistory(${a} ${currentOperator} ${b} = ${res});
+      activeField = 'n1'; // Reset to first number for new calculation
+      currentOperator = '';
+    }
+
+    function clearInputs() {
+      document.getElementById('n1').value = '';
+      document.getElementById('n2').value = '';
+      document.getElementById('result').innerText = "Result: ";
+      currentOperator = '';
+      activeField = 'n1';
+    }
+
+    function removeLast() {
+      let input = document.getElementById(activeField);
+      input.value = input.value.slice(0, -1);
+    }
+
+    function addHistory(entry) {
+      let list = document.getElementById('historyList');
+      let li = document.createElement('li');
+      li.textContent = entry;
+      list.appendChild(li);
+    }
+
+    // Allow Enter key to calculate
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && currentOperator) {
+        calc();
+      }
+    });
+  </script>
+</body>
+</html>
